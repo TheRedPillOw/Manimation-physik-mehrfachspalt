@@ -10,6 +10,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 ### Regeln
-*Immer neuen branch aufmachen
-*nur mit main mergen wenn es funktioniert
-*pull requests nutzen
+- Immer neuen branch aufmachen
+- nur mit main mergen wenn es funktioniert
+- pull requests nutzen
+
