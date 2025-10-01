@@ -1,0 +1,4 @@
+# This file is used internally by FFMPEG.
+file 'file:/home/trpo/Schule/Physik/mehrfachspalt/media/videos/main/480p15/partial_movie_files/MainScene/3332287435_3506919734_729892282.mp4'
+file 'file:/home/trpo/Schule/Physik/mehrfachspalt/media/videos/main/480p15/partial_movie_files/MainScene/805309920_2088577216_1605210626.mp4'
+file 'file:/home/trpo/Schule/Physik/mehrfachspalt/media/videos/main/480p15/partial_movie_files/MainScene/3916116480_3515533520_336830234.mp4'
