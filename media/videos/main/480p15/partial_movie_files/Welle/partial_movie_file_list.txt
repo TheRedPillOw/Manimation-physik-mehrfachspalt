@@ -1,2 +1,0 @@
-# This file is used internally by FFMPEG.
-file 'file:/home/trpo/Schule/Physik/mehrfachspalt/media/videos/main/480p15/partial_movie_files/Welle/3028389898_443845418_158896126.mp4'
