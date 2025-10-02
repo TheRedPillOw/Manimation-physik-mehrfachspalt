@@ -6,8 +6,15 @@ dist/
 wheels/
 *.egg-info
 
+# uv specific
 .env
 .cache/
 
 # Virtual environments
 .venv
+
+# manim output files
+media/
+
+# macOS specific
+.DS_Store
