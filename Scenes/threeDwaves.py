@@ -5,7 +5,10 @@ import numpy as np
 class Welle(ThreeDScene):
 	def construct(self):
 		self.set_camera_orientation(
-			phi=60 * DEGREES, theta=5 * DEGREES, gamma=2.5 * DEGREES, frame_center=[-0, 0, 0]
+			phi=60 * DEGREES,
+			theta=5 * DEGREES,
+			gamma=2.5 * DEGREES,
+			frame_center=[-0, 0, 0],
 		)
 
 		time_tracker = ValueTracker(0)
@@ -25,4 +28,4 @@ class Welle(ThreeDScene):
 		)
 
 		self.add(wave)
-		# self.play(time_tracker.animate.increment_value(2/3), run_time=2, rate_func=linear)
+		# self.play(time_tracker.animate.increment_value(2/3), run_time=2, rate_func=linear,)
