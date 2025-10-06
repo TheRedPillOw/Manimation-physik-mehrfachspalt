@@ -26,7 +26,7 @@ class SecondaryWavePropagation(MovingCameraScene):
         top_y = total_spaltblock_height / 2
 
         gap_y_positions = []
-        wall_segments = VGroup()  # Spaltwand sammeln
+        wall_segments = VGroup()
 
         # === Quelle ===
         source = Line(
@@ -179,7 +179,7 @@ class SecondaryWavePropagation(MovingCameraScene):
         self.play(self.camera.frame.animate.scale(3.2), run_time=3)
         self.wait(1)
 
-        # === SZENE NACH LINKS VERSCHIEBEN ===
+        # === Szene nach rechts verschieben ===
         self.play(
             self.camera.frame.animate.shift(RIGHT * 35),
             run_time=3,
@@ -187,27 +187,36 @@ class SecondaryWavePropagation(MovingCameraScene):
         )
         self.wait(1)
 
+    # === Interferenzfunktion mit Beugungshülle ===
     def show_interference_graph(self, y_max, right_wall_x, shift_left):
         wavelength = 0.5
         slit_distance = 1.0
+        slit_width = 0.5  # Wichtig: sorgt für stärkeren Zentralpeak
         screen_distance = 10
+        N = 3
 
-        y_vals = np.linspace(-y_max, y_max, 800)
-        beta = (np.pi * slit_distance * y_vals) / (wavelength * screen_distance)
+        y_vals = np.linspace(-y_max, y_max, 1000)
+        theta = np.arctan2(y_vals, screen_distance)
+
+        beta = (np.pi * slit_distance * np.sin(theta)) / wavelength
+        alpha = (np.pi * slit_width * np.sin(theta)) / wavelength
 
         with np.errstate(divide='ignore', invalid='ignore'):
-            A = np.sin(3 * beta) / np.sin(beta)
-            intensity = (A ** 2) / 9
-            intensity[~np.isfinite(intensity)] = 1
+            envelope = (np.sin(alpha) / alpha) ** 2
+            interference = (np.sin(N * beta) / np.sin(beta)) ** 2
+            intensity = envelope * interference
+            intensity[~np.isfinite(intensity)] = 0
+
+        intensity /= np.max(intensity)
 
         axes = Axes(
-            x_range=[0, 1.2, 0.2],
+            x_range=[0, 1.1, 0.2],
             y_range=[-y_max, y_max, 2],
-            x_length=2.5,
+            x_length=3.2,
             y_length=2 * y_max,
             axis_config={"include_numbers": False},
         )
-        axes.shift(shift_left + RIGHT * (right_wall_x + 2.5))
+        axes.shift(shift_left + RIGHT * (right_wall_x+1.6))
 
         graph = axes.plot_line_graph(
             x_values=intensity.tolist(),

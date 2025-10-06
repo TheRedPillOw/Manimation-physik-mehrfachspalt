@@ -3,7 +3,6 @@ import numpy as np
 
 class SecondaryWavePropagation(MovingCameraScene):
     def construct(self):
-        # === Parameter ===
         end_radius = 10
         duration = 30
         num_arcs = 20
@@ -17,9 +16,8 @@ class SecondaryWavePropagation(MovingCameraScene):
 
         time_tracker = ValueTracker(0)
 
-        # === Spaltblock-Parameter ===
         wall_width = 0.02
-        gaps = 4  # Vier Spalte
+        gaps = 4
         segment_height = 1.0
         gap_height = 0.1
         total_spaltblock_height = segment_height * (gaps + 1) + gap_height * gaps
@@ -28,7 +26,6 @@ class SecondaryWavePropagation(MovingCameraScene):
         gap_y_positions = []
         wall_segments = VGroup()
 
-        # === Quelle ===
         source = Line(
             start=shift_left + np.array([0, -top_y, 0]),
             end=shift_left + np.array([0, top_y, 0]),
@@ -37,39 +34,32 @@ class SecondaryWavePropagation(MovingCameraScene):
         )
         self.add(source)
 
-        # === Primärwellen ===
         for i in range(num_arcs):
             arc_delay = i * wave_spacing / wave_speed
-
             def arc_func(i=i, delay=arc_delay):
                 def _arc():
                     t = time_tracker.get_value()
                     radius = wave_speed * (t - delay)
                     if radius <= 0 or radius >= end_radius or radius > clip_x:
                         return VGroup()
-                    line = Line(
+                    return Line(
                         start=shift_left + np.array([radius, -top_y, 0]),
                         end=shift_left + np.array([radius, top_y, 0]),
                         color=BLUE,
                         stroke_width=3
                     )
-                    return line
                 return always_redraw(_arc)
-
             self.add(arc_func())
 
-        # === Spaltwand ===
         for i in range(gaps + 1):
             y_pos = top_y - (segment_height / 2) - i * (segment_height + gap_height)
             segment = Rectangle(width=wall_width, height=segment_height, color=WHITE, fill_opacity=1)
             segment.move_to(np.array([clip_x, y_pos, 0]) + shift_left)
             wall_segments.add(segment)
-
             if i < gaps:
                 gap_y = y_pos - (segment_height / 2 + gap_height / 2)
                 gap_y_positions.append(gap_y)
 
-        # === Detektor-Balken ===
         detector_bars = []
         detectors = VGroup()
         bar_width = 0.08
@@ -107,7 +97,6 @@ class SecondaryWavePropagation(MovingCameraScene):
         self.add(detectors)
         self.add(*intensity_bars)
 
-        # === Sekundärwellen ===
         secondary_wave_delay = clip_x / wave_speed
         color_list = [RED, GREEN, YELLOW, ORANGE, PURPLE]
 
@@ -115,7 +104,6 @@ class SecondaryWavePropagation(MovingCameraScene):
             gap_color = color_list[j % len(color_list)]
             for i in range(num_arcs):
                 arc_delay = i * wave_spacing / wave_speed + secondary_wave_delay
-
                 def full_arc_func(i=i, delay=arc_delay, y=gap_y, color=gap_color):
                     def _arc():
                         t = time_tracker.get_value()
@@ -138,85 +126,85 @@ class SecondaryWavePropagation(MovingCameraScene):
                         arc.set_fill(opacity=0)
                         return arc
                     return always_redraw(_arc)
-
                 self.add(full_arc_func())
 
-        # === Rechte Wand (Detektor) ===
         right_wall_segments = 20
         segment_height_right = wall_height / right_wall_segments
-
         for i in range(right_wall_segments):
             y = wall_height / 2 - segment_height_right / 2 - i * segment_height_right
             segment = Rectangle(width=wall_width, height=segment_height_right, color=WHITE, fill_opacity=1)
             segment.move_to(np.array([right_wall_x, y, 0]) + shift_left)
             self.add(segment)
 
-        # === Clipping hinter Detektor ===
         absorber_rect = Rectangle(width=20, height=20, fill_color=BLACK, fill_opacity=1, stroke_opacity=0)
         absorber_rect.set_x(right_wall_x + absorber_rect.width / 2)
         absorber_rect.shift(shift_left)
         self.add(absorber_rect)
 
-        # === Spaltwand in den Vordergrund bringen ===
         self.add(wall_segments)
 
-        # === Interferenzgraph ===
         self.show_interference_graph(
             y_max=8,
             right_wall_x=right_wall_x,
             shift_left=shift_left
         )
 
-        # === Kamera "von rechts einfaden lassen" ===
-        self.camera.frame.save_state()                # Zielposition merken (aktuelle)
-        self.camera.frame.shift(LEFT * 15)           # Startposition nach rechts versetzen
+        self.camera.frame.save_state()
+        self.camera.frame.shift(LEFT * 15)
         self.play(
-            self.camera.frame.animate.restore(),      # Kamera zur Zielposition bewegen
+            self.camera.frame.animate.restore(),
             run_time=3,
             rate_func=smooth
         )
 
-        # === Zeit-Animation ===
         self.play(
             time_tracker.animate.set_value(end_radius / wave_speed),
             run_time=duration,
             rate_func=linear
         )
 
-        # === Kamera-Zoom-Out ===
         self.camera.frame.save_state()
         self.play(self.camera.frame.animate.scale(3.2), run_time=3)
         self.wait(1)
 
-        # === Szene nach rechts verschieben ===
-        # self.play(
-        #     self.camera.frame.animate.shift(RIGHT * 35),
-        #     run_time=3,
-        #     rate_func=linear
-        # )
+     # === Szene nach rechts verschieben ===
+        self.play(
+            self.camera.frame.animate.shift(RIGHT * 35),
+            run_time=3,
+            rate_func=linear
+        )
         self.wait(1)
 
+    # === Interferenzfunktion mit Beugungshülle ===
     def show_interference_graph(self, y_max, right_wall_x, shift_left):
         wavelength = 0.5
-        slit_distance = 1.0  # Abstand zwischen Spalten
+        slit_distance = 1.0
+        slit_width = 0.5  # Wichtig: sorgt für stärkeren Zentralpeak
         screen_distance = 10
+        N = 4
 
-        y_vals = np.linspace(-y_max, y_max, 800)
-        beta = (np.pi * slit_distance * y_vals) / (wavelength * screen_distance)
+        y_vals = np.linspace(-y_max, y_max, 1000)
+        theta = np.arctan2(y_vals, screen_distance)
+
+        beta = (np.pi * slit_distance * np.sin(theta)) / wavelength
+        alpha = (np.pi * slit_width * np.sin(theta)) / wavelength
 
         with np.errstate(divide='ignore', invalid='ignore'):
-            A = np.sin(4 * beta) / np.sin(beta)  # Vier Spalte
-            intensity = (A ** 2) / 16
-            intensity[~np.isfinite(intensity)] = 1
+            envelope = (np.sin(alpha) / alpha) ** 2
+            interference = (np.sin(N * beta) / np.sin(beta)) ** 2
+            intensity = envelope * interference
+            intensity[~np.isfinite(intensity)] = 0
+
+        intensity /= np.max(intensity)
 
         axes = Axes(
-            x_range=[0, 1.2, 0.2],
+            x_range=[0, 1.1, 0.2],
             y_range=[-y_max, y_max, 2],
-            x_length=2.5,
+            x_length=3.2,
             y_length=2 * y_max,
             axis_config={"include_numbers": False},
         )
-        axes.shift(shift_left + RIGHT * (right_wall_x + 2.5))
+        axes.shift(shift_left + RIGHT * (right_wall_x + 1.6))
 
         graph = axes.plot_line_graph(
             x_values=intensity.tolist(),
