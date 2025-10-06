@@ -5,7 +5,7 @@ import numpy as np
 class Welle(ThreeDScene):
 	def construct(self):
 		self.set_camera_orientation(
-			phi=60 * DEGREES, theta=5 * DEGREES, gamma=2.5 * DEGREES, frame_center=[-0, 0, 0]
+			phi=60 * DEGREES, theta=5 * DEGREES, gamma=2.5 * DEGREES, frame_center=[-0, 0, 0],
 		)
 
 		time_tracker = ValueTracker(0)
@@ -33,7 +33,7 @@ class Welle(ThreeDScene):
 			walls = VGroup()
 			for i in range(number + 1):
 				y_pos = i * (wall_length + slit_width)
-				wall = Prism(dimensions=dim, fill_color=GREY).move_to([0, y_pos, 0])
+				wall = Prism(dimensions=dim, fill_color=GREY,).move_to([0, y_pos, 0])
 				walls.add(wall)
 			return walls.move_to([0, (wall_length - dimensions[1]) / 2, 0])
 
@@ -56,13 +56,13 @@ class Welle(ThreeDScene):
 			lambda: Surface(
 				lambda u, v: interferentWaves(u, v, time_tracker.get_value()),
 				v_range=[-7, 7],  # y_range
-				u_range=[-7, 2],  # x_range
+				u_range=[-7, 1.8],  # x_range
 				resolution=32,
 				checkerboard_colors=[BLUE_D, BLUE_E],
 			)
 		)
 
 		self.add(first_wave)
-		self.add(slits(number=4).move_to([2, 0, 0]))
+		self.add(slits(number=6).move_to([1.9, 0, 0]))
 		self.add(second_wave)
 		# self.play(time_tracker.animate.increment_value(2/3), run_time=2, rate_func=linear)
