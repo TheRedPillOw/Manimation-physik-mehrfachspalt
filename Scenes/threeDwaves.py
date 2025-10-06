@@ -69,8 +69,8 @@ class Welle(ThreeDScene):
 
 		third_wave = always_redraw(
 			lambda: Surface(
-				lambda u,v: interferentWaves(u, v, time_tracker.get_value()),
-				v_range=[-20,20],
+				lambda u, v: interferentWaves(u, v, time_tracker.get_value()),
+				v_range=[-20, 20],
 				u_range=[-20, 1.7],
 				resolution=128,
 				fill_color=BLUE_D,
@@ -85,7 +85,7 @@ class Welle(ThreeDScene):
 			run_time=4,
 			rate_func=linear,
 		)
-		self.move_camera(zoom=0.5, phi=50*DEGREES, theta=0*DEGREES)
+		self.move_camera(zoom=0.5, phi=50 * DEGREES, theta=0 * DEGREES)
 		self.remove(second_wave)
 		self.play(Write(third_wave))
 		self.play(FadeToColor(third_wave, BLUE_E), run_time=0.5)
