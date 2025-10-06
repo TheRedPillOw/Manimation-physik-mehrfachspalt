@@ -8,7 +8,7 @@ class firstExercise(Scene):
 		exercise_text.to_edge(UP)
 
 		solution_text = Tex(
-			r'\begin{itemize}     \item \textbf{Schmaler:} Je mehr Spalten man hat, desto mehr Minima gibt es. Da ein Maximum immer von zwei Minima beschränkt ist, sind die Maxima bei mehr Minima schmaler.     \item \textbf{Höher:} Bei mehr Spalten überlagern sich an den Maxima mehr Wellen, was zu einer höheren Amplitude führt. \end{itemize}'
+			r'\begin{itemize}'+ r'\item \textbf{Schmaler:} Je mehr Spalten man hat, desto mehr Minima gibt es. Da ein Maximum immer von zwei Minima beschränkt ist, sind die Maxima bei mehr Minima schmaler.     \item \textbf{Höher:} Bei mehr Spalten überlagern sich an den Maxima mehr Wellen, was zu einer höheren Amplitude führt. \end{itemize}'
 		)
 		solution_text.scale(0.8).shift(DOWN)
 
