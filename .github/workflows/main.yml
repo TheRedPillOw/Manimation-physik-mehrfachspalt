@@ -1,0 +1,5 @@
+- uses: astral-sh/ruff-action@v3
+  with:
+    src: "./Scenes"
+- run: ruff check --fix
+- run: ruff format
