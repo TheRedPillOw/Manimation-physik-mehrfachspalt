@@ -17,7 +17,7 @@ class TitleScene(Scene):
 		manim_logo.to_edge(DOWN + RIGHT, buff=0.3)
 
 		# Namen Anzeigen
-		names = Text('Anton, Elsie, Vincent', font_size=14)
+		names = Text('Namen der Autoren', font_size=14)
 		names.to_edge(DOWN + LEFT)
 
 		# Animationen
